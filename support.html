@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تيك فيكس - تشخيص وصيانة اللابتوب والكمبيوتر والدعم الفني السريع">
+    <title>تيك فيكس | الدعم وصيانة الأجهزة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+        :root {
+            --ink: #102b27;
+            --muted: #687b76;
+            --green: #3a9d82;
+            --green-dark: #287c68;
+            --green-pale: #edf7f3;
+            --cream: #fbfaf6;
+            --line: #dde8e4;
+            --white: #fff;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--white);
+            font-family: "Tajawal", Arial, sans-serif;
+            line-height: 1.65;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea, select { font-family: inherit; }
+        figure { margin: 0; }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: 82px;
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid rgba(16,43,39,.07);
+            backdrop-filter: blur(12px);
+        }
+        .nav-wrap {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+        }
+        .brand-mark svg { width: 23px; fill: currentColor; }
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-weight: 700;
+        }
+        .main-nav a { transition: color 180ms ease; }
+        .main-nav a:hover { color: var(--green); }
+        .nav-cta {
+            padding: 10px 18px;
+            border-radius: 7px;
+            background: var(--green);
+            color: white;
+        }
+        .nav-cta:hover { color: white !important; background: var(--green-dark); }
+
+        .hero {
+            min-height: 600px;
+            display: grid;
+            align-items: center;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(251,250,246,.98) 0%, rgba(251,250,246,.92) 48%, rgba(251,250,246,.1) 100%),
+                url("https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1800&q=88") center/cover no-repeat;
+        }
+        .hero-grid {
+            min-height: 600px;
+            display: grid;
+            align-items: center;
+        }
+        .hero-copy {
+            width: min(610px, 58%);
+            padding: 65px 0;
+        }
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--green-dark);
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .kicker::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--green);
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 {
+            margin-bottom: 18px;
+            font-size: clamp(48px, 5.8vw, 74px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+        }
+        h1 span { color: var(--green); }
+        .hero-copy > p {
+            max-width: 540px;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .btn {
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 22px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--green);
+            color: white;
+            box-shadow: 0 12px 25px rgba(58,157,130,.2);
+        }
+        .btn-primary:hover { background: var(--green-dark); }
+        .btn-outline {
+            background: rgba(255,255,255,.86);
+            border: 1px solid var(--line);
+        }
+        .trust-row {
+            display: flex;
+            gap: 22px;
+            margin-top: 32px;
+            color: #526963;
+            font-size: 14px;
+        }
+        .trust-row b {
+            display: inline-grid;
+            width: 19px;
+            height: 19px;
+            place-items: center;
+            margin-left: 5px;
+            border-radius: 50%;
+            background: var(--green-pale);
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .section { padding: 88px 0; }
+        .section-heading {
+            max-width: 620px;
+            margin: 0 auto 38px;
+            text-align: center;
+        }
+        .section-heading h2,
+        .contact-copy h2 {
+            margin: 7px 0 10px;
+            font-size: clamp(34px, 4vw, 48px);
+            line-height: 1.2;
+        }
+        .section-heading p,
+        .contact-copy p { color: var(--muted); }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .support-card {
+            min-height: 240px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: white;
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(24,75,64,.08);
+        }
+        .featured-card { background: #f7fbf9; border-color: #b9dacf; }
+        .card-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--green-pale);
+            color: var(--green);
+            font-size: 25px;
+            font-weight: 800;
+        }
+        .support-card h3 { margin: 18px 0 7px; font-size: 21px; }
+        .support-card p { color: var(--muted); margin: 0; }
+
+        .gallery-section {
+            padding: 18px 0 88px;
+            background: #fff;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            grid-template-rows: 230px 230px;
+            gap: 18px;
+        }
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            background: var(--ink);
+        }
+        .photo-card:first-child { grid-row: 1 / 3; }
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 500ms ease;
+        }
+        .photo-card:hover img { transform: scale(1.04); }
+        .photo-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 35%, rgba(10,36,31,.82));
+        }
+        .photo-caption {
+            position: absolute;
+            z-index: 2;
+            right: 22px;
+            bottom: 18px;
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .photo-caption small {
+            display: block;
+            color: #d8e9e4;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .process-section {
+            background: var(--ink);
+            color: white;
+        }
+        .process-section .kicker { color: #75c5ad; }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 38px;
+        }
+        .process-step {
+            border-right: 1px solid rgba(117,197,173,.28);
+            padding-right: 18px;
+        }
+        .process-step strong {
+            display: block;
+            color: #75c5ad;
+            font-size: 24px;
+        }
+        .process-step h3 { margin: 5px 0; }
+        .process-step p { color: #b9ccc7; font-size: 14px; }
+
+        .contact-section {
+            padding: 85px 0;
+            background: #edf4f0;
+        }
+        .contact-card {
+            display: grid;
+            grid-template-columns: 42% 58%;
+            gap: 45px;
+            align-items: center;
+            padding: 44px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 20px 50px rgba(31,75,65,.07);
+        }
+        .contact-details {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+        .contact-link span {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green-pale);
+            color: var(--green);
+        }
+        form { display: grid; gap: 12px; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        label span {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fbfcfb;
+            color: var(--ink);
+            outline: none;
+        }
+        textarea { resize: vertical; }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(58,157,130,.10);
+        }
+        .form-button { width: 100%; }
+        #form-status { min-height: 24px; margin: 0; color: var(--green-dark); font-weight: 700; }
+
+        footer {
+            padding: 24px 0;
+            background: #0d2521;
+            color: #dce8e4;
+        }
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer-inner p { margin: 0; font-size: 13px; }
+
+        @media (max-width: 900px) {
+            .container { width: calc(100% - 32px); }
+            .hero-copy { width: 70%; }
+            .support-grid { grid-template-columns: 1fr; }
+            .support-card { min-height: 190px; }
+            .process-grid { grid-template-columns: 1fr 1fr; }
+            .contact-card { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 680px) {
+            .site-header { height: 72px; }
+            .brand small { display: none; }
+            .main-nav { gap: 0; }
+            .main-nav a:not(.nav-cta) { display: none; }
+            .nav-cta { padding: 9px 12px; }
+            .hero { min-height: 620px; background-position: 58% center; }
+            .hero-grid { min-height: 620px; align-items: end; }
+            .hero-copy {
+                width: 100%;
+                padding: 40px 18px 35px;
+                margin-bottom: 18px;
+                text-align: center;
+                border-radius: 12px;
+                background: rgba(251,250,246,.94);
+            }
+            h1 { font-size: 43px; letter-spacing: -1px; }
+            .hero-copy > p { font-size: 16px; }
+            .hero-actions { justify-content: center; flex-wrap: wrap; }
+            .trust-row { justify-content: center; flex-wrap: wrap; gap: 8px 14px; }
+            .section { padding: 65px 0; }
+            .gallery-section { padding-bottom: 65px; }
+            .photo-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: 280px 210px 210px;
+            }
+            .photo-card:first-child { grid-row: auto; }
+            .process-grid { grid-template-columns: 1fr; }
+            .contact-section { padding: 65px 0; }
+            .contact-card { padding: 28px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="#" aria-label="تيك فيكس">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.3-3.3a6 6 0 0 1-7.8 7.8l-6.7 6.7a2.1 2.1 0 0 1-3-3l6.7-6.7A6 6 0 0 1 18 3l-3.3 3.3Z"/></svg>
+                </span>
+                <span>تيك فيكس<small>صيانة الأجهزة والدعم الفني</small></span>
+            </a>
+            <nav class="main-nav" aria-label="التنقل الرئيسي">
+                <a href="#support">خدماتنا</a>
+                <a href="#process">كيف نعمل</a>
+                <a href="#contact" class="nav-cta">احجز صيانة</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="kicker">دعم فني متخصص</div>
+                    <h1>نصلح جهازك ونعاودك<br><span>للعمل بسرعة</span></h1>
+                    <p>تشخيص دقيق، قطع أصلية، وضمان مكتوب لصيانة اللابتوب والكمبيوتر والسوفت وير.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#contact">اطلب الدعم الآن <span>←</span></a>
+                        <a class="btn btn-outline" href="#support">استعرض الخدمات</a>
+                    </div>
+                    <div class="trust-row">
+                        <span><b>✓</b> فحص مجاني</span>
+                        <span><b>✓</b> قطع أصلية</span>
+                        <span><b>✓</b> ضمان معتمد</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="support" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="kicker">خدماتنا</div>
+                    <h2>حلول شاملة لجهازك</h2>
+                    <p>تشخيص واضح وإصلاح احترافي بأحدث الأدوات وبمعايير موثوقة.</p>
+                </div>
+                <div class="support-grid">
+                    <article class="support-card">
+                        <div class="card-icon" aria-hidden="true">⚙</div>
+                        <h3>صيانة الهاردوير</h3>
+                        <p>إصلاح الشاشات والبطاريات والكيبورد والماذربورد ومنافذ الشحن ومكونات الحاسب.</p>
+                    </article>
+                    <article class="support-card featured-card">
+                        <div class="card-icon" aria-hidden="true">↗</div>
+                        <h3>تطوير وتحسين الأداء</h3>
+                        <p>ترقية الهارد إلى SSD وزيادة الرامات وتنظيف الجهاز وتغيير المعجون الحراري.</p>
+                    </article>
+                    <article class="support-card">
+                        <div class="card-icon" aria-hidden="true">⌁</div>
+                        <h3>السوفت وير والدعم</h3>
+                        <p>تثبيت الأنظمة، حذف الفيروسات، استعادة البيانات، ونقل الملفات والتعريفات.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section" aria-label="صور اللابتوب والكمبيوتر والعملاء">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="kicker">داخل مركزنا</div>
+                    <h2>نعمل بدقة واهتمام</h2>
+                    <p>صور توضح بيئة صيانة الأجهزة وخدمة العملاء والاختبارات قبل التسليم.</p>
+                </div>
+                <div class="photo-grid">
+                    <figure class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=85" alt="تشخيص وصيانة اللابتوب" loading="lazy">
+                        <figcaption class="photo-caption">تشخيص وصيانة احترافية<small>اختبارات وفحص كامل للجهاز</small></figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&q=85" alt="لابتوب وكمبيوتر جاهزان للصيانة" loading="lazy">
+                        <figcaption class="photo-caption">حلول لكل جهاز<small>لابتوب وكمبيوتر مكتبي</small></figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=85" alt="فريق العمل يتحدث مع العملاء" loading="lazy">
+                        <figcaption class="photo-caption">دعم بجانبك<small>متابعة واضحة من البداية للنهاية</small></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section process-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="kicker">كيف نعمل</div>
+                    <h2>رحلة صيانة بسيطة وشفافة</h2>
+                </div>
+                <div class="process-grid">
+                    <div class="process-step"><strong>01</strong><h3>تواصل معنا</h3><p>أرسل المشكلة ونوع الجهاز بطريقة سهلة.</p></div>
+                    <div class="process-step"><strong>02</strong><h3>تشخيص الجهاز</h3><p>نحدد السبب ونوضح الحل والتكلفة قبل التنفيذ.</p></div>
+                    <div class="process-step"><strong>03</strong><h3>الصيانة والاختبار</h3><p>ننفذ الإصلاح ونختبر الجهاز بالكامل.</p></div>
+                    <div class="process-step"><strong>04</strong><h3>التسليم والضمان</h3><p>نستلمك الجهاز ونشرح الضمان والمتابعة.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container contact-card">
+                <div class="contact-copy">
+                    <div class="kicker">احجز موعدًا</div>
+                    <h2>نحن هنا لمساعدتك</h2>
+                    <p>أرسل تفاصيل الجهاز وسيتواصل معك فريق الدعم بأسرع وقت.</p>
+                    <div class="contact-details">
+                        <a class="contact-link" href="mailto:ehabr525@gmail.com"><span>✉</span>ehabr525@gmail.com</a>
+                        <a class="contact-link" href="tel:+201031849884"><span>☎</span>+20 103 184 9884</a>
+                    </div>
+                </div>
+                <form id="support-form" action="https://formsubmit.co/el/hibamo" method="POST">
+                    <input type="hidden" name="_subject" value="طلب دعم فني جديد - تيك فيكس">
+                    <input type="hidden" name="_captcha" value="true">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="support-thanks.html">
+                    <input type="hidden" name="_honey" value="">
+                    <div class="form-row">
+                        <label><span>الاسم بالكامل</span><input type="text" name="name" placeholder="اكتب اسمك" required></label>
+                        <label><span>البريد الإلكتروني</span><input type="email" name="_replyto" placeholder="example@email.com" required></label>
+                    </div>
+                    <label><span>رقم الهاتف</span><input type="tel" name="phone" placeholder="05xxxxxxxx" required></label>
+                    <label>
+                        <span>نوع المشكلة</span>
+                        <select name="issue" required>
+                            <option value="">اختر نوع المشكلة</option>
+                            <option>صيانة هاردوير</option>
+                            <option>بطء في الأداء</option>
+                            <option>مشكلة في نظام التشغيل</option>
+                            <option>استعادة بيانات</option>
+                            <option>استفسار عن صيانة</option>
+                        </select>
+                    </label>
+                    <label><span>تفاصيل إضافية</span><textarea name="details" rows="3" placeholder="اكتب وصفًا مختصرًا للمشكلة" required></textarea></label>
+                    <button type="submit" class="btn btn-primary form-button">إرسال طلب الدعم <span>←</span></button>
+                    <p id="form-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <strong>تيك فيكس للدعم الفني</strong>
+            <p>جميع الحقوق محفوظة © 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
